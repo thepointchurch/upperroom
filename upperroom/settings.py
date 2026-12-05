@@ -1,3 +1,5 @@
+# pylint: disable=invalid-name
+
 from pathlib import Path
 
 import environ
@@ -17,6 +19,8 @@ env = environ.Env(
     STATIC_URL=(str, "/static/"),
     STATICFILES_BUCKET=(str, None),
     VHOST=(str, "*"),
+    SAFE_CHURCH_DOMAIN=(str, None),
+    SAFE_CHURCH_API_KEY=(str, None),
 )
 environ.Env.read_env(".env")
 
@@ -287,6 +291,9 @@ AWS_DEFAULT_REGION = env("AWS_DEFAULT_REGION")
 
 AWS_SES_REGION_ENDPOINT = f"email.{AWS_DEFAULT_REGION}.api.aws"
 USE_SES_V2 = True
+
+SAFE_CHURCH_DOMAIN = env("SAFE_CHURCH_DOMAIN")
+SAFE_CHURCH_API_KEY = env("SAFE_CHURCH_API_KEY")
 
 
 if DEBUG and env("DEBUG_TOOLBAR"):

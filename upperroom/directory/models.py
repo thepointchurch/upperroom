@@ -240,6 +240,12 @@ class Person(models.Model):
         (GENDER_FEMALE, _("Female")),
     )
 
+    class SafechurchType(models.TextChoices):
+        MEMBER = "Member", _("Church/Org Member")
+        LEADER = "Leader", _("Volunteer/Leader")
+        SUPERVISOR = "Supervisor", _("Team Leader")
+        BOARD_MEMBER = "Board Member", _("Staff/Board Member")
+
     id = models.BigAutoField(primary_key=True, serialize=False, verbose_name="ID")
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True, verbose_name="UUID")
 
@@ -264,6 +270,10 @@ class Person(models.Model):
     phone_work = models.CharField(max_length=15, null=True, blank=True, verbose_name=_("work phone"))
     is_member = models.BooleanField(default=True, verbose_name=_("member"))
     is_current = models.BooleanField(default=True, verbose_name=_("current"))
+
+    safechurch_type = models.CharField(
+        max_length=16, choices=SafechurchType, null=True, blank=True, verbose_name=_("safecurch type")
+    )
 
     objects = models.Manager()
     current_objects = PersonCurrentManager()

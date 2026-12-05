@@ -47,6 +47,7 @@ class FamilyAdmin(admin.ModelAdmin):
     search_fields = ["name", "members__name"]
     form = FamilyForm
     actions = ["mark_current", "nmark_current", "mark_archived", "mark_unarchived"]
+    readonly_fields = ("uuid",)
 
     fieldsets = (
         (None, {"fields": ("name",)}),
@@ -54,7 +55,7 @@ class FamilyAdmin(admin.ModelAdmin):
         (_("Contact"), {"fields": ("email", "phone_home", "phone_mobile")}),
         (_("Marriage"), {"fields": ("anniversary", "husband", "wife")}),
         (_("Photo"), {"fields": ("photo",)}),
-        (_("Advanced options"), {"classes": ("collapse",), "fields": ("is_current", "is_archived")}),
+        (_("Advanced options"), {"classes": ("collapse",), "fields": ("uuid", "is_current", "is_archived")}),
     )
 
     def save_related(self, request, form, formsets, change):
@@ -92,6 +93,16 @@ class PersonAdmin(admin.ModelAdmin):
     list_filter = ("is_current",)
     search_fields = ["name", "family__name"]
     ordering = ("name", "family__name")
+    readonly_fields = ("uuid",)
+    fieldsets = (
+        (None, {"fields": ("name", "family")}),
+        (_("Contact"), {"fields": ("email", "phone_mobile", "phone_work")}),
+        (_("Miscellaneous"), {"fields": ("birthday", "gender", "suffix", "surname_override")}),
+        (
+            _("Advanced options"),
+            {"classes": ("collapse",), "fields": ("uuid", "order", "is_member", "is_current", "safechurch_type")},
+        ),
+    )
 
 
 admin.site.register(Family, FamilyAdmin)
