@@ -36,6 +36,7 @@ class AttachmentInline(admin.StackedInline):
     formfield_overrides = {
         models.TextField: {"widget": Textarea(attrs={"rows": 3, "cols": 40})},
     }
+    classes = "collapse"
 
     @admin.display(description="")
     def drag_handle(self, obj):  # pylint: disable=unused-argument
@@ -90,7 +91,7 @@ class WeblogAdmin(admin.ModelAdmin):
                 ),
             },
         ),
-        (_("Publishing"), {"fields": ("is_published", "published", "created", "modified")}),
+        (_("Publishing"), {"classes": ("collapse",), "fields": ("is_published", "published", "created", "modified")}),
         (_("Advanced"), {"classes": ("collapse",), "fields": ("show_date", "show_author", "author")}),
     )
 

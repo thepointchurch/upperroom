@@ -64,7 +64,7 @@ class AttachmentInline(admin.StackedInline):
         models.TextField: {"widget": Textarea(attrs={"rows": 3, "cols": 40})},
         models.JSONField: {"widget": Textarea(attrs={"rows": 3, "cols": 20})},
     }
-    classes = ("attachments",)
+    classes = ("attachments", "collapse")
 
     @admin.display(description="")
     def drag_handle(self, obj):  # pylint: disable=unused-argument
@@ -226,7 +226,7 @@ class ResourceAdmin(admin.ModelAdmin):
                 ),
             },
         ),
-        (_("Publishing"), {"fields": ("is_published", "published")}),
+        (_("Publishing"), {"classes": ("collapse",), "fields": ("is_published", "published")}),
         (_("Tags"), {"classes": ("collapse",), "fields": ("tags",)}),
         (_("Author"), {"classes": ("collapse",), "fields": ("author", "show_author")}),
         (_("Featured"), {"classes": ("collapse",), "fields": ("priority",)}),
