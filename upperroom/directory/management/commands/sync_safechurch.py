@@ -30,7 +30,9 @@ def person_to_dict(person):
 def compare_trainees(sc_trainee, person):
     person_dict = person_to_dict(person)
     return {
-        field: person_dict.get(field) for field in _SMC_FIELD_MAP if sc_trainee.get(field) != person_dict.get(field)
+        field: person_dict.get(field)
+        for field in _SMC_FIELD_MAP
+        if sc_trainee.get(field) != person_dict.get(field, "")
     }
 
 
