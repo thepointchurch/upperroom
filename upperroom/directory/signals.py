@@ -8,6 +8,7 @@ from django.core.cache import InvalidCacheBackendError, caches
 from django.core.cache.utils import make_template_fragment_key
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.files.base import ContentFile
+from django.core.files.uploadedfile import UploadedFile
 from django.core.mail import send_mail
 from django.db.models.signals import post_save, pre_save
 from django.dispatch import Signal, receiver
@@ -33,12 +34,20 @@ def notify_on_fupdate(sender, instance, actor, **kwargs):  # pylint: disable=unu
     )
 
 
+def family_photo_uploaded(instance):
+    try:
+        return instance.photo and isinstance(instance.photo.file, UploadedFile)
+    except FileNotFoundError:  # this happens when the file is saved (not just uploaded) but non existant
+        pass
+    return False
+
+
 @receiver(pre_save, sender=Family)
 def family_pre_save(sender, instance, **kwargs):  # NOQA: C901 pylint: disable=unused-argument
     if kwargs.get("raw"):
         return
 
-    if instance.photo:
+    if family_photo_uploaded(instance):
         image = Image.open(instance.photo).convert("RGB")
 
         image.thumbnail(getattr(settings, "DIRECTORY_IMAGE_MAX", (1000, 1000)))
