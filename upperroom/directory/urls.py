@@ -12,6 +12,7 @@ urlpatterns = [
     path("edit", views.FamilyEditView.as_view(), name="edit"),
     path("birthdays", views.BirthdayView.as_view(), name="birthdays"),
     path("anniversaries", views.AnniversaryView.as_view(), name="anniversaries"),
+    path("hobbies", views.HobbiesView.as_view(), name="hobbies"),
     path("photo/<int:pk>.jpg", views.FamilyPhotoView.as_view(), name="photo"),
     path("thumbnail/<int:pk>.jpg", views.FamilyThumbnailView.as_view(), name="thumbnail"),
     path("contacts.vcf", views.PersonVcardList.as_view(), name="vcard"),

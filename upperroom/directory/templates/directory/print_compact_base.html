@@ -46,6 +46,7 @@ table {
 }
 
 table td {
+    vertical-align: top;
     border: 0.2pt solid black;
     padding: 3pt;
 }
@@ -60,6 +61,9 @@ tbody > tr:first-child > td:first-child {
     bookmark-label: content(text);
 }
 
+table#hobbies p {
+    margin: 0;
+}
 {% endblock "stylesheet" %}
 </style>
 </head>
@@ -73,6 +77,12 @@ tbody > tr:first-child > td:first-child {
 
 {% with archived_families as families %}
 {% include "directory/print_compact_table.html" %}
+{% endwith %}
+
+<h2>{% translate 'Hobbies and Helps' %}</h2>
+
+{% with person_list=hobbies %}
+{% include "directory/hobbies_list_detail.html" %}
 {% endwith %}
 
 </body>

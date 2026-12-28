@@ -12,12 +12,13 @@ class PersonForm(ModelForm):
             "name",
             "suffix",
             "surname_override",
-            "gender",
-            "birthday",
             "email",
             "phone_mobile",
             "phone_work",
-            "is_current",
+            "gender",
+            "birthday",
+            "hobbies",
+            "helps",
         ]
         widgets = {
             "birthday": DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),

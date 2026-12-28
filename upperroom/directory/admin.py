@@ -9,6 +9,7 @@ from .signals import family_updated
 class PersonInline(admin.TabularInline):
     model = Person
     extra = 1
+    exclude = ("hobbies", "helps")
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         field = super().formfield_for_dbfield(db_field, request, **kwargs)
@@ -98,6 +99,10 @@ class PersonAdmin(admin.ModelAdmin):
         (None, {"fields": ("name", "family")}),
         (_("Contact"), {"fields": ("email", "phone_mobile", "phone_work")}),
         (_("Miscellaneous"), {"fields": ("birthday", "gender", "suffix", "surname_override")}),
+        (
+            _("Hobbies and Helps"),
+            {"classes": ("collapse",), "fields": ("hobbies", "helps")},
+        ),
         (
             _("Advanced options"),
             {"classes": ("collapse",), "fields": ("uuid", "order", "is_member", "is_current", "safechurch_type")},

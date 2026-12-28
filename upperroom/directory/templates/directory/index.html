@@ -31,6 +31,10 @@
 
 <p>{% url 'directory:birthdays' as birthday_url %}{% url 'directory:anniversaries' as anniversary_url %}{% blocktranslate %}You can view a list of <a href="{{ birthday_url}}">birthdays</a> or a list of <a href="{{ anniversary_url }}">anniversaries</a> in chronological order.{% endblocktranslate %}</p>
 
+<h2>{% translate 'Hobbies and Helps' %}</h2>
+
+<p>{% url 'directory:hobbies' as hobbies_url %}{% blocktranslate %}You can view a list of member’s <a href="{{ hobbies_url }}">hobbies and helps</a>.{% endblocktranslate %}</p>
+
 <h2>{% translate 'updates'|capfirst %}</h2>
 
 <p>{% translate 'If you would like to update your details in any way, you can do so by browsing to your family’s entry and clicking the "Edit" link.' %}</p>

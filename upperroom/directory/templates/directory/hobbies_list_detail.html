@@ -1,0 +1,9 @@
+{% load i18n markdownify %}
+
+{% for person in person_list|dictsort:"name"|dictsort:"surname" %}
+{% if forloop.first %}<table id="hobbies"><thead><tr><th/><th>Hobbies</th><th>Helps</th></tr></thead>{% endif %}
+<tr><td>{{ person.fullname }}</td><td>{{ person.hobbies|markdownify|linebreaksbr }}</td><td>{{ person.helps|markdownify|linebreaksbr }}</td></tr>
+{% if forloop.last %}</table>{% endif %}
+{% empty %}
+<p>{% translate 'No hobbies or helps were found.' %}</p>
+{% endfor %}

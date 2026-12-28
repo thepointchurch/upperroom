@@ -81,6 +81,7 @@ table {
 }
 
 table td {
+    vertical-align: top;
     border: 0.2pt solid black;
     padding: 3pt;
 }
@@ -96,6 +97,14 @@ tbody.family {
 
 tbody.family > tr:first-child > td:first-child {
     font-weight: bold;
+}
+
+table#hobbies tr {
+    break-inside: avoid;
+}
+
+table#hobbies p {
+    margin: 0;
 }
 {% endblock "stylesheet" %}
 </style>
@@ -132,6 +141,16 @@ tbody.family > tr:first-child > td:first-child {
 {% block "anniversaries" %}
 {% include "directory/anniversary_list_detail.html" %}
 {% endblock "anniversaries" %}
+
+<h2 style="page-break-before: always">{% translate 'Hobbies and Helps' %}</h2>
+
+{% block "hobbies" %}
+<div>
+{% with person_list=hobbies %}
+{% include "directory/hobbies_list_detail.html" %}
+{% endwith %}
+</div>
+{% endblock "hobbies" %}
 
 </body>
 </html>

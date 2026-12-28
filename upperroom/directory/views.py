@@ -197,6 +197,27 @@ class AnniversaryView(VaryOnCookieMixin, PermissionRequiredMixin, generic.ListVi
         return context
 
 
+class HobbiesView(VaryOnCookieMixin, PermissionRequiredMixin, generic.ListView):
+    template_name = "directory/hobbies_list.html"
+    permission_required = "directory.can_view"
+    queryset = Person.current_objects.exclude(
+        Q(hobbies__isnull=True) | Q(hobbies=""), Q(helps__isnull=True) | Q(helps="")
+    ).only(
+        "name",
+        "suffix",
+        "surname_override",
+        "family__name",
+        "hobbies",
+        "helps",
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["metadata_description"] = None
+        context["metadata_title"] = _("Hobbies and Helps")
+        return context
+
+
 class FamilyPhotoView(NeverCacheMixin, PermissionRequiredMixin, generic.DetailView):
     model = Family
     permission_required = "directory.can_view"
@@ -281,6 +302,16 @@ class PrintView(NeverCacheMixin, PermissionRequiredMixin, generic.TemplateView):
                 "wife__surname_override",
                 "anniversary",
             )
+        )
+        context["hobbies"] = Person.current_objects.exclude(
+            Q(hobbies__isnull=True) | Q(hobbies=""), Q(helps__isnull=True) | Q(helps="")
+        ).only(
+            "name",
+            "suffix",
+            "surname_override",
+            "family__name",
+            "hobbies",
+            "helps",
         )
         context["draft"] = self.request.GET.get("draft", False)
         return context

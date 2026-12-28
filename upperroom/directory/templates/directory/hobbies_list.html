@@ -1,0 +1,16 @@
+{% extends "directory/base.html" %}
+{% load i18n markdownify smartquote static %}
+
+{% block stylesheets %}
+{{ block.super }}
+<link type="text/css" href="{% static 'style/hobbies.css' %}" rel="stylesheet" />
+<link type="text/css" href="{% static 'style/hobbies.css' %}" rel="preload" as="style" />
+{% endblock stylesheets %}
+
+{% block heading %}{{ block.super }}: {% translate 'Hobbies and Helps' %}{% endblock heading %}
+
+{% block content %}
+
+{% include "directory/hobbies_list_detail.html" %}
+
+{% endblock content %}

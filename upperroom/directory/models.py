@@ -268,6 +268,8 @@ class Person(models.Model):
     email = models.EmailField(null=True, blank=True, verbose_name=_("email"))
     phone_mobile = models.CharField(max_length=15, null=True, blank=True, verbose_name=_("mobile phone"))
     phone_work = models.CharField(max_length=15, null=True, blank=True, verbose_name=_("work phone"))
+    hobbies = models.TextField(null=True, blank=True, verbose_name=_("hobbies"))
+    helps = models.TextField(null=True, blank=True, verbose_name=_("helps"))
     is_member = models.BooleanField(default=True, verbose_name=_("member"))
     is_current = models.BooleanField(default=True, verbose_name=_("current"))
 
@@ -331,6 +333,12 @@ class Person(models.Model):
         if self.family.email:
             return self.family.email
         return None
+
+    def clean(self):
+        if self.hobbies:
+            self.hobbies = re.sub(r"(?:\r?\n)+", "\n", self.hobbies)
+        if self.helps:
+            self.helps = re.sub(r"(?:\r?\n)+", "\n", self.helps)
 
     def save(self, *args, **kwargs):  # pylint: disable=signature-differs
         super().save(*args, **kwargs)

@@ -16,36 +16,19 @@
 <form action="" method="post">{% csrf_token %}
 
 <table id="family">
-{{ form }}
+{{ form.as_table }}
 </table>
 
 {{ formset.non_form_errors.as_ul }}
 {{ formset.management_form }}
 
-<table id="family_people">
+<div id="family_people">
 {% for person_form in formset %}
-{% if forloop.first %}
-<thead><tr>
-{% for field in person_form.visible_fields %}
-<th>{{ field.label|capfirst }}</th>
+<div class="family_person{% if not person_form.initial %} family_person_extra{% endif %}">
+{{ person_form.as_div }}
+</div>
 {% endfor %}
-</tr></thead>
-{% endif %}
-<tr>
-{% for field in person_form.visible_fields %}
-<td>
-{% if forloop.first %}
-{% for hidden in person_form.hidden_fields %}
-{{ hidden }}
-{% endfor %}
-{% endif %}
-{{ field.errors.as_ul }}
-{{ field }}
-</td>
-{% endfor %}
-</tr>
-{% endfor %}
-</table>
+
 <input type="submit" value="{% translate 'update'|capfirst %}" />
 </form>
 

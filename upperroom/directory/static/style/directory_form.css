@@ -6,8 +6,29 @@ input#id_postcode {
     width: 4rem;
 }
 
-table#family_people {
-    margin-top: 2rem;
+form #family_people {
+    display: grid;
+    row-rule: repeat(auto, 1px solid black), none;
+}
+
+form #family_people > .family_person {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0.5em;
+    margin: 1em 0.5em;
+    gap: 0.3em;
+}
+
+form #family_people > .family_person > div:has(> *[id$="-hobbies"]) {
+    grid-column: 1;
+}
+
+form #family_people .family_person_extra {
+    background: rgb(225,225,225);
+}
+
+form #family_people input, form #family_people select {
+    display: block;
 }
 
 form table {
@@ -17,4 +38,14 @@ form table {
 form table td,
 form table th {
     padding: 0.1em;
+}
+
+@media (prefers-color-scheme: dark) {
+    form #family_people {
+        row-rule-color: white;
+    }
+
+    form #family_people .family_person_extra {
+        background: rgb(30,30,30);
+    }
 }
