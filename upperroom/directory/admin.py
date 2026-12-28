@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib import admin
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from .models import Family, Person
@@ -15,10 +16,18 @@ class PersonInline(admin.TabularInline):
         field = super().formfield_for_dbfield(db_field, request, **kwargs)
         if db_field.name == "suffix":
             field.widget.attrs["style"] = "width: 5em;"
+        elif db_field.name in {"phone_mobile", "phone_work"}:
+            field.widget = forms.TelInput()
         return field
 
 
 class FamilyForm(forms.ModelForm):
+    class Meta:
+        widgets = {
+            "phone_mobile": forms.TelInput(),
+            "phone_home": forms.TelInput(),
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["husband"].queryset = Person.objects.filter(family__exact=self.instance.id).filter(
@@ -90,8 +99,23 @@ class FamilyAdmin(admin.ModelAdmin):
             family.save()
 
 
+class CurrentPersonListFilter(admin.SimpleListFilter):
+    title = _("current")
+    parameter_name = "current"
+
+    def lookups(self, request, model_admin):
+        return (("yes", _("Yes")), ("no", _("No")))
+
+    def queryset(self, request, queryset):
+        if self.value() == "yes":
+            return queryset.filter(is_current=True, family__is_current=True)
+        if self.value() == "no":
+            return queryset.filter(Q(is_current=False) | Q(family__is_current=False))
+        return None
+
+
 class PersonAdmin(admin.ModelAdmin):
-    list_filter = ("is_current",)
+    list_filter = (CurrentPersonListFilter,)
     search_fields = ["name", "family__name"]
     ordering = ("name", "family__name")
     readonly_fields = ("uuid",)

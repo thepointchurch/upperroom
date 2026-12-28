@@ -1,4 +1,4 @@
-from django.forms import DateInput, ModelForm, TelInput
+from django.forms import DateInput, ModelForm, NumberInput, TelInput
 from django.forms.models import inlineformset_factory, modelform_factory
 
 from .admin import FamilyForm as AdminFamilyForm
@@ -48,5 +48,6 @@ FamilyForm = modelform_factory(
         "anniversary": DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         "phone_home": TelInput(),
         "phone_mobile": TelInput(),
+        "postcode": NumberInput(),
     },
 )
